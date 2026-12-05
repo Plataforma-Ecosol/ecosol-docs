@@ -5,7 +5,7 @@ Especificação detalhada dos requisitos da Plataforma Ecosol, feita na AV2 do P
 | Documento | Conteúdo |
 | --- | --- |
 | [Revisão dos requisitos](revisao-dos-requisitos.md) | Requisitos ajustados antes da especificação e o motivo de cada ajuste, prioridade do MVP e pendências |
-| [Histórias de usuário](historias-de-usuario.md) | HU01 a HU23, com critérios de aceitação no formato Dado / Quando / Então |
+| [Histórias de usuário](historias-de-usuario.md) | HU01 a HU22, com critérios de aceitação no formato Dado / Quando / Então (a HU23 foi removida em 04/12/2026) |
 | [Casos de uso](casos-de-uso.md) | UC01 a UC03, para os fluxos com mais interações e exceções |
 | [Requisitos não funcionais](requisitos-nao-funcionais.md) | Condição de verificação de cada RNF, com os requisitos transversais à parte |
 | [Matriz de rastreabilidade](matriz-de-rastreabilidade.md) | Ligação entre cada requisito, as histórias, os casos de uso e a verificação |
@@ -13,7 +13,7 @@ Especificação detalhada dos requisitos da Plataforma Ecosol, feita na AV2 do P
 
 ## Cobertura
 
-Os 60 requisitos da documentação técnica (22 RF, 24 RNF e 14 RN) estão cobertos: cada RF e cada RN está em pelo menos uma história de usuário, e cada RNF tem uma condição de verificação. RF01 a RF19 formam o MVP, já entregue. RF20 a RF22 (HU21 a HU23) entraram na versão 1.3 da documentação técnica e serão implementados na Sprint 3 (Release 3), conforme o [Plano do Projeto](https://github.com/Plataforma-Ecosol/ecosol-docs/wiki/Plano-do-Projeto).
+Os 59 requisitos da documentação técnica (21 RF, 24 RNF e 14 RN) estão cobertos: cada RF e cada RN está em pelo menos uma história de usuário, e cada RNF tem uma condição de verificação. RF01 a RF19 formam o MVP, já entregue. RF20 e RF21 (HU21 e HU22) entraram na versão 1.3 da documentação técnica e serão implementados na Sprint 3 (Release 3). O RF22 (HU23), que também entrou nessa versão, foi removido em 04/12/2026 ([revisão dos requisitos](revisao-dos-requisitos.md)), conforme o [Plano do Projeto](https://github.com/Plataforma-Ecosol/ecosol-docs/wiki/Plano-do-Projeto).
 
 ## Convenções
 

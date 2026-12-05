@@ -28,8 +28,8 @@ Na coluna de verificação, os arquivos `test_*.py` são suítes do ecosol-backe
 | **RF18** | [HU19](historias-de-usuario.md#hu19) | — | `test_admin.py`, `test_identidade_admin.py`; teste manual |
 | **RF19** | [HU20](historias-de-usuario.md#hu20) | — | `test_api_coletivos.py`, `test_api_eventos.py`, `test_api_pontos.py`, `test_api_filtros.py` |
 | **RF20** | [HU21](historias-de-usuario.md#hu21) | — | A criar na Sprint 3: testes dos endpoints de agregados e da restrição de acesso (ecosol-backend #56 a #59) e testes da página de Relatório (ecosol-frontend #70) |
-| **RF21** | [HU22](historias-de-usuario.md#hu22) | — | A criar na Sprint 3: testes das rotas e da navegação dos subgrupos (ecosol-frontend #72 a #76) |
-| **RF22** | [HU23](historias-de-usuario.md#hu23) | — | A criar na Sprint 3: testes do modelo, do Admin e do endpoint público das seções (ecosol-backend #61 a #63) |
+| **RF21** | [HU22](historias-de-usuario.md#hu22) | — | `app/saiba-mais/page.test.tsx`, `app/saiba-mais/[subgrupo]/page.test.tsx`, `app/saiba-mais/paginas-institucionais.test.tsx`, `componentes/saiba-mais/*.test.tsx`, `app/sitemap.test.ts`, `test_saiba_mais_removido.py` |
+| ~~**RF22**~~ | — | — | Removido em 04/12/2026 (ver [HU23](historias-de-usuario.md#hu23)) |
 
 ## Regras de negócio
 
@@ -70,8 +70,8 @@ A condição de verificação de cada um está em [Requisitos não funcionais](r
 | **RNF12** | — | — | Teste manual de instalação |
 | **RNF13** | — | — | Teste manual com o PostgreSQL do ambiente Docker |
 | **RNF14** | [HU09](historias-de-usuario.md#hu09) | — | Teste manual a cada release |
-| **RNF15** | [HU11](historias-de-usuario.md#hu11), [HU20](historias-de-usuario.md#hu20), [HU21](historias-de-usuario.md#hu21), [HU23](historias-de-usuario.md#hu23) | — | `test_api_*.py` e `test_admin.py` |
-| **RNF16** | [HU11](historias-de-usuario.md#hu11), [HU19](historias-de-usuario.md#hu19), [HU21](historias-de-usuario.md#hu21), [HU23](historias-de-usuario.md#hu23) | — | `test_identidade_admin.py` (hash da senha) e inspeção do cookie no navegador |
+| **RNF15** | [HU11](historias-de-usuario.md#hu11), [HU20](historias-de-usuario.md#hu20), [HU21](historias-de-usuario.md#hu21) | — | `test_api_*.py` e `test_admin.py` |
+| **RNF16** | [HU11](historias-de-usuario.md#hu11), [HU19](historias-de-usuario.md#hu19), [HU21](historias-de-usuario.md#hu21) | — | `test_identidade_admin.py` (hash da senha) e inspeção do cookie no navegador |
 | **RNF17** | [HU05](historias-de-usuario.md#hu05), [HU13](historias-de-usuario.md#hu13), [HU18](historias-de-usuario.md#hu18), [HU20](historias-de-usuario.md#hu20), [HU21](historias-de-usuario.md#hu21) | — | Regressão de LGPD nas suítes `test_api_*.py`, no CI |
 | **RNF18** | [HU01](historias-de-usuario.md#hu01), [HU09](historias-de-usuario.md#hu09), [HU10](historias-de-usuario.md#hu10), [HU21](historias-de-usuario.md#hu21), [HU22](historias-de-usuario.md#hu22) | — | Teste manual em celular e no modo responsivo do navegador |
 | **RNF19** | [HU10](historias-de-usuario.md#hu10), [HU22](historias-de-usuario.md#hu22) | — | `componentes/ui/paleta.test.ts`, `test_identidade_admin.py` e inspeção visual |
