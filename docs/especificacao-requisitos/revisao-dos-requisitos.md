@@ -78,9 +78,19 @@ No planejamento das releases (A4), a equipe definiu o escopo da Sprint 3 (Releas
 | --- | --- | --- |
 | **RF20** — relatório de coletivos para a equipe, com indicadores, gráficos e filtros, só com dados agregados | [HU21](historias-de-usuario.md#hu21) | ecosol-backend #55 e ecosol-frontend #66 |
 | **RF21** — “Saiba mais” organizado em três subgrupos (Casa Paul Singer, Economia Solidária e ITES/IFRJ) | [HU22](historias-de-usuario.md#hu22) | ecosol-frontend #71 |
-| **RF22** — conteúdo do “Saiba mais” editável pela área administrativa | [HU23](historias-de-usuario.md#hu23) | ecosol-backend #60 |
+| ~~**RF22** — conteúdo do “Saiba mais” editável pela área administrativa~~ | [HU23](historias-de-usuario.md#hu23) | ecosol-backend #60 |
 
-Os três têm prioridade alta para a Release 3. O texto completo de cada um está na seção 1.3 da documentação técnica, versão 1.3. O indicador de coletivos aptos, citado na ecosol-backend #56, depende do cálculo de aptidão (ecosol-backend #28), que continua no backlog, e por isso não faz parte do RF20.
+Os três tinham prioridade alta para a Release 3. O texto completo de cada um está na seção 1.3 da documentação técnica, versão 1.3. O indicador de coletivos aptos, citado na ecosol-backend #56, depende do cálculo de aptidão (ecosol-backend #28), que continua no backlog, e por isso não faz parte do RF20.
+
+## Mudanças de 04/12/2026 no “Saiba mais”
+
+A equipe revisou o escopo do “Saiba mais” depois da implementação das rotas dos subgrupos ([PRD dos subgrupos estáticos](https://github.com/Plataforma-Ecosol/ecosol-frontend/blob/staging/docs/PRD/PRD_Saiba_Mais_Subgrupos_Estaticos_v1.md)):
+
+- **RF22 removido** (e com ele a HU23). Os textos do “Saiba mais” ficam no código do portal, e não na área administrativa. A Casa Paul Singer vai ficar com o controle total da plataforma, e as páginas sobre a ITES/IFRJ e a Economia Solidária precisam continuar no ar depois da saída da equipe da ITES. O modelo, a tela e a rota da API das seções, que só existiam em homologação, saíram do backend.
+- **RF21 ganha um quarto subgrupo:** o Fórum de Economia Solidária de Niterói, que entra no portal quando o texto dele for validado.
+- **A página índice deixa de ter o contato da Casa.** O contato completo continua na página da Casa Paul Singer (RF10).
+
+O texto do RF21 e do RF22 na seção 1.3 da documentação técnica (versão 1.3) ainda precisa acompanhar essas mudanças.
 
 ## <a id="pendencias"></a>Pendências
 

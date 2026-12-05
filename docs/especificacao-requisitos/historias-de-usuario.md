@@ -26,7 +26,7 @@ Histórias da Plataforma Ecosol agrupadas por módulo, com critérios de aceita�
 | [HU20](#hu20) | Consultar os dados da rede pela API pública | RF19 |
 | [HU21](#hu21) | Consultar o relatório de coletivos | RF20 |
 | [HU22](#hu22) | Navegar pelos subgrupos do “Saiba mais” | RF21 |
-| [HU23](#hu23) | Editar o conteúdo do “Saiba mais” | RF22 |
+| [HU23](#hu23) | *Removida em 04/12/2026* (era “Editar o conteúdo do ‘Saiba mais’”) | — |
 
 ## Portal público
 
@@ -737,27 +737,29 @@ Histórias incluídas na versão 1.3 da documentação técnica, a partir dos pe
 | Identificador | HU22 |
 | --- | --- |
 | **Título** | Navegar pelos subgrupos do “Saiba mais” |
-| **Descrição** | Como visitante do portal (sem login), quero encontrar separadas as informações sobre a Casa Paul Singer, a Economia Solidária e a ITES/IFRJ, para achar mais rápido o que procuro. |
+| **Descrição** | Como visitante do portal (sem login), quero encontrar separadas as informações sobre a Casa Paul Singer, a Economia Solidária, o Fórum de Economia Solidária de Niterói e a ITES/IFRJ, para achar mais rápido o que procuro. |
 | **Requisitos relacionados** | RF21, RF10, RNF18, RNF19, RNF20 |
 
 **Critérios de aceitação:**
 
 - **Cenário 1 — Página índice**
-  - **Dado** os três subgrupos com conteúdo publicado
+  - **Dado** os subgrupos do “Saiba mais”
   - **Quando** o visitante acessa “Saiba mais” pelo menu principal
-  - **Então** vê uma página índice com acesso à Casa Paul Singer, à Economia Solidária e à ITES/IFRJ
+  - **Então** vê uma página índice com um cartão para cada subgrupo: Casa Paul Singer, Economia Solidária, Fórum de Economia Solidária de Niterói e ITES/IFRJ
+  - **E** a página índice não repete o contato da Casa, que fica na página da Casa Paul Singer
 - **Cenário 2 — Página do subgrupo**
-  - **Dado** um subgrupo com seções publicadas
+  - **Dado** um subgrupo do “Saiba mais”
   - **Quando** o visitante o escolhe
-  - **Então** vê as seções publicadas daquele subgrupo, na ordem definida pela equipe
+  - **Então** vê a página daquele subgrupo, com o conteúdo dele
 - **Cenário 3 — Navegação entre subgrupos**
   - **Dado** o visitante na página de um subgrupo, no celular ou no computador
   - **Quando** quer ler outro subgrupo
   - **Então** passa a ele pela navegação da própria página, sem precisar voltar ao índice
-- **Cenário 4 — Seção despublicada**
-  - **Dado** uma seção que a equipe despublicou
-  - **Quando** o visitante abre o subgrupo dela
-  - **Então** a seção não aparece
+- **Cenário 4 — Conteúdo fora da área administrativa**
+  - **Dado** um membro da equipe na área administrativa
+  - **Quando** procura o conteúdo do “Saiba mais”
+  - **Então** não encontra tela para editá-lo, e a API pública não tem rota do “Saiba mais”
+  - **E** o texto de um subgrupo só muda com uma nova versão do portal
 - **Cenário 5 — Subgrupo inexistente**
   - **Dado** um endereço de subgrupo que não existe
   - **Quando** é acessado
@@ -767,38 +769,8 @@ Histórias incluídas na versão 1.3 da documentação técnica, a partir dos pe
   - **Quando** o link é compartilhado ou o site é indexado
   - **Então** a página tem título e descrição próprios e consta no `sitemap.xml`
 
-### <a id="hu23"></a>HU23 — Editar o conteúdo do “Saiba mais”
+### <a id="hu23"></a>HU23 — Editar o conteúdo do “Saiba mais” (removida)
 
-| Identificador | HU23 |
-| --- | --- |
-| **Título** | Editar o conteúdo do “Saiba mais” |
-| **Descrição** | Como membro da equipe da Casa Paul Singer, quero editar pela área administrativa os textos do “Saiba mais”, para manter as informações atualizadas sem depender dos desenvolvedores. |
-| **Requisitos relacionados** | RF22, RF19, RNF15, RNF16 |
+**Removida em 04/12/2026**, junto com o RF22. A equipe decidiu que os textos do “Saiba mais” ficam no código do portal, e não na área administrativa. A Casa Paul Singer vai ficar com o controle total da plataforma, e as páginas sobre a ITES/IFRJ e a Economia Solidária precisam continuar no ar depois da saída da equipe da ITES. Por isso não podem virar um texto que qualquer pessoa com acesso à área administrativa troca ou apaga. A decisão e o que ela muda no backend e no frontend estão no [PRD dos subgrupos estáticos](https://github.com/Plataforma-Ecosol/ecosol-frontend/blob/staging/docs/PRD/PRD_Saiba_Mais_Subgrupos_Estaticos_v1.md).
 
-**Critérios de aceitação:**
-
-- **Cenário 1 — Criar uma seção**
-  - **Dado** um membro da equipe na área administrativa
-  - **Quando** cria uma seção escolhendo o subgrupo e informando título e texto, com imagem opcional
-  - **Então** a seção é salva com um identificador (slug) único
-- **Cenário 2 — Ordenar as seções**
-  - **Dado** um subgrupo com várias seções
-  - **Quando** a equipe altera a ordem delas
-  - **Então** o portal passa a exibi-las na nova ordem
-- **Cenário 3 — Publicar e despublicar**
-  - **Dado** uma seção publicada
-  - **Quando** a equipe desmarca “publicado”
-  - **Então** a seção deixa de aparecer no portal e na API pública, sem ser excluída
-- **Cenário 4 — Identificador repetido**
-  - **Dado** uma seção já existente com determinado slug
-  - **Quando** a equipe tenta salvar outra seção com o mesmo slug
-  - **Então** o sistema recusa e informa que o identificador já está em uso
-- **Cenário 5 — Conteúdo atual preservado**
-  - **Dado** a atualização do sistema que cria as seções
-  - **Quando** é aplicada
-  - **Então** o conteúdo que hoje está fixo na página “Saiba mais” aparece como seções editáveis, sem perda de informação
-- **Cenário 6 — API somente leitura**
-  - **Dado** a rota pública das seções
-  - **Quando** um cliente a consulta
-  - **Então** recebe só as seções publicadas
-  - **E** pedidos de escrita (POST, PUT, PATCH ou DELETE) são recusados
+O código continua reservado, para não renumerar as histórias seguintes.
